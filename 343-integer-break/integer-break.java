@@ -1,21 +1,36 @@
 
 class Solution {
+
     public int integerBreak(int n) {
 
         int[] dp = new int[n+1];
 
-        dp[1] = 1;
+        Arrays.fill(dp, -1);
 
-        for(int i = 2; i <= n; i++) {
+        return solve(n, dp);
+    }
 
-            for(int j = 1; j < i; j++) {
+    public int solve(int n, int[] dp) {
 
-                int ans = j * Math.max(i-j, dp[i-j]);
-
-                dp[i] = Math.max(dp[i], ans);
-            }
+        if(n == 1) {
+            return 1;
         }
 
-        return dp[n];
+        if(dp[n] != -1) {
+            return dp[n];
+        }
+
+        int ans = 0;
+
+        for(int i = 1; i < n; i++) {
+
+            int notBreak = i * (n-i);
+
+            int breakFurther = i * solve(n-i, dp);
+
+            ans = Math.max(ans, Math.max(notBreak, breakFurther));
+        }
+
+        return dp[n] = ans;
     }
 }
