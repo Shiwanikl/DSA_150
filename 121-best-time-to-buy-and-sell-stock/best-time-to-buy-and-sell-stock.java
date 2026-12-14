@@ -1,40 +1,31 @@
+
 class Solution {
     public int maxProfit(int[] prices) {
+
         int n = prices.length;
         int[][] dp = new int[n+1][3];
-        for(int [] row : dp){
-            Arrays.fill(row , -1);
-        }
-        return solve(prices , 0 , 2,dp);
-    }
-    public int solve(int[] prices , int i , int trans, int[][] dp){
-        int n = prices.length;
-        if(i==n){
-            return 0;
-        }
-        if(trans == 0){
-            return 0;
-        }
-        if(dp[i][trans]!=-1){
-            return dp[i][trans];
-        }
-        if(trans == 2){
-            //we havent done any transcation
-            //we must buy first
-            int buy = solve(prices , i+1 ,trans-1,dp) - prices[i];
-            int nowork = solve(prices , i+1 , trans,dp );
-            dp[i][trans] = Math.max(buy , nowork);
-            return dp[i][trans];
-        }
-        else{
-            //trans == 1 we can only sell now 
-            // or we can do nothing
-            int sell = solve(prices , i+1,trans-1,dp) + prices[i];
-            int nowork = solve(prices , i+1 , trans,dp);
-            dp[i][trans] = Math.max(sell , nowork);
-            return dp[i][trans];
-        }
-       
 
+        for(int i = n-1; i >= 0; i--) {
+
+            for(int trans = 1; trans <= 2; trans++) {
+
+                if(trans == 2) {
+
+                    int buy = dp[i+1][trans-1] - prices[i];
+                    int nowork = dp[i+1][trans];
+
+                    dp[i][trans] = Math.max(buy, nowork);
+                }
+                else {
+
+                    int sell = dp[i+1][trans-1] + prices[i];
+                    int nowork = dp[i+1][trans];
+
+                    dp[i][trans] = Math.max(sell, nowork);
+                }
+            }
+        }
+
+        return dp[0][2];
     }
 }
